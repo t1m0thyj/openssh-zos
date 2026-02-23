@@ -1,0 +1,12 @@
+--- a/monitor.c	2024-03-27 00:00:00
++++ b/monitor.c	2026-02-20 00:00:00
+@@ -752,7 +752,9 @@
+ 	PUTPW(m, pw_expire);
+ #endif
+ 	if ((r = sshbuf_put_cstring(m, pwent->pw_name)) != 0 ||
++#ifndef __MVS__
+ 	    (r = sshbuf_put_cstring(m, "*")) != 0 ||
++#endif
+ #ifdef HAVE_STRUCT_PASSWD_PW_GECOS
+ 	    (r = sshbuf_put_cstring(m, pwent->pw_gecos)) != 0 ||
+ #endif

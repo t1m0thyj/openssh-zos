@@ -1,0 +1,15 @@
+--- a/openbsd-compat/recallocarray.c	2024-03-27 00:00:00
++++ b/openbsd-compat/recallocarray.c	2026-02-20 00:00:00
+@@ -43,6 +43,12 @@
+ 	if (ptr == NULL)
+ 		return calloc(newnmemb, size);
+ 
++	if (newnmemb == 0) {
++		explicit_bzero(ptr, oldnmemb * size);
++		free(ptr);
++		return NULL;
++	}
++
+ 	if ((newnmemb >= MUL_NO_OVERFLOW || size >= MUL_NO_OVERFLOW) &&
+ 	    newnmemb > 0 && SIZE_MAX / newnmemb < size) {
+ 		errno = ENOMEM;

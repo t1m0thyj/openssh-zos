@@ -1,16 +1,31 @@
-diff --git a/auth-passwd.c b/auth-passwd.c
-index 347d91e..182047e 100644
---- a/auth-passwd.c
-+++ b/auth-passwd.c
-@@ -196,7 +196,11 @@ sys_auth_passwd(struct ssh *ssh, const char *password)
- 	char *encrypted_password, *salt = NULL;
- 
- 	/* Just use the supplied fake password if authctxt is invalid */
+--- a/auth-passwd.c	2024-03-27 00:00:00
++++ b/auth-passwd.c	2026-02-20 00:00:00
+@@ -190,6 +190,22 @@
+ }
+ #elif !defined(CUSTOM_SYS_AUTH_PASSWD)
+ int
 +#ifdef __MVS__
-+	char *pw_password = shadow_pw(pw);
++sys_auth_passwd(struct ssh *ssh, const char *password)
++{
++	Authctxt *authctxt = ssh->authctxt;
++	struct passwd *pw = authctxt->pw;
++
++	if (!authctxt->valid)
++		return 0;
++
++	if (__passwd(pw->pw_name, password, NULL) == 0)
++		return 1;
++
++	return 0;
++}
 +#else
- 	char *pw_password = authctxt->valid ? shadow_pw(pw) : pw->pw_passwd;
++int
+ sys_auth_passwd(struct ssh *ssh, const char *password)
+ {
+ 	Authctxt *authctxt = ssh->authctxt;
+@@ -220,4 +236,5 @@
+ 	return encrypted_password != NULL &&
+ 	    strcmp(encrypted_password, pw_password) == 0;
+ }
 +#endif
- 
- 	if (pw_password == NULL)
- 		return 0;
+ #endif

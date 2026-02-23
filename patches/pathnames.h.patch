@@ -2,11 +2,12 @@ diff --git a/pathnames.h b/pathnames.h
 index f7ca5a7..c5d5939 100644
 --- a/pathnames.h
 +++ b/pathnames.h
-@@ -47,6 +47,22 @@
+@@ -47,6 +47,23 @@
  #define _PATH_SSH_PROGRAM		"/usr/bin/ssh"
  #endif
  
 +#ifdef __MVS__
++#include <zos-base.h>
 +static char* getRelativeSSHPath() {
 +  char sshpath[PATH_MAX];
 +  volatile char* programdir = strdup(__getprogramdir()); // __getprogramdir from zoslib

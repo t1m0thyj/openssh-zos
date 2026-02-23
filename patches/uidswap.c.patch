@@ -1,0 +1,12 @@
+--- a/uidswap.c	2024-03-27 00:00:00
++++ b/uidswap.c	2026-02-20 00:00:00
+@@ -180,6 +180,9 @@
+ void
+ permanently_set_uid(struct passwd *pw)
+ {
++#ifdef __MVS__
++#define NO_UID_RESTORATION_TEST
++#endif
+ #ifndef NO_UID_RESTORATION_TEST
+ 	uid_t old_uid = getuid();
+ 	gid_t old_gid = getgid();

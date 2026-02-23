@@ -1,8 +1,20 @@
-diff --git a/includes.h b/includes.h
-index 6d17ef6..63a1cae 100644
---- a/includes.h
-+++ b/includes.h
-@@ -109,7 +109,9 @@
+--- a/includes.h	2024-03-27 00:00:00
++++ b/includes.h	2026-02-20 00:00:00
+@@ -18,6 +18,13 @@
+ 
+ #include "config.h"
+ 
++#ifdef __MVS__
++#include <stdlib.h>
++void *rpl_malloc(size_t);
++void *rpl_realloc(void *, size_t);
++void *rpl_calloc(size_t, size_t);
++#endif
++
+ #ifndef _GNU_SOURCE
+ #define _GNU_SOURCE /* activate extra prototypes for glibc */
+ #endif
+@@ -109,7 +116,9 @@
  #endif
  
  #include <netinet/in.h>
